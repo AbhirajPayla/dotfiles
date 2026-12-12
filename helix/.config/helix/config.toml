@@ -1,0 +1,18 @@
+theme = "carbon"
+
+[editor]
+line-number = "relative"
+mouse = true
+auto-completion = true
+# This pushes diagnostic error messages to the end of the line (like Error Lens)
+end-of-line-diagnostics = "hint" 
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+
+[keys.insert]
+"C-s" = ":w"
+
+[keys.normal]
+j = "select_all"

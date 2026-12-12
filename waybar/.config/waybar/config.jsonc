@@ -1,0 +1,83 @@
+{
+    "layer": "top",
+    "spacing": 15,
+    "margin-top": 3,
+    "width": 500,
+    "modules-left": ["backlight", "cpu", "memory", "ext/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["network", "pulseaudio", "battery"],
+
+    "backlight": {
+    "device": "intel_backlight", // Replace with your GPU name if it doesn't work (check /sys/class/backlight/)
+    "format": "{percent}% {icon}",
+    "format-icons": ["", "", "", "", "", "", "", "", ""],
+    "on-scroll-up": "brightnessctl set +1%",
+    "on-scroll-down": "brightnessctl set 1%-"
+},
+
+    "battery": {
+        "states": {
+            "warning": 30,
+        "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󱐋 {icon}",
+        "format-icons": ["", "", "", "", ""],
+        "interval": 300
+    },
+    "clock": {
+        "interval": 60,
+        "format": " {:%a, %d %b   %I:%M %p}"
+    },
+
+
+    "cpu": {
+        "interval": 15,
+        "format": "󰍛 {usage}%",
+        "tooltip": true
+    },
+
+    "memory": {
+        "interval": 15, 
+        "format": " {}%",
+        "max-length": 10
+    },
+
+
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": "󰖁",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "phone-muted": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "󰕾", ""]
+        },
+        "scroll-step": 1,
+        "on-click": "pavucontrol",
+        "ignored-sinks": ["Easy Effects Sink"]
+    },
+    "network": {
+    "interface": "wlp1s0",
+    "interval": 5,
+    "format": "{ifname}",
+    "format-wifi": "{essid} {icon}  {bandwidthDownBytes}  {bandwidthUpBytes}",
+    "format-ethernet": "{ipaddr}/{cidr} 󰈁  {bandwidthDownBytes}  {bandwidthUpBytes}",
+    "format-disconnected": "󰖪", //An empty format will hide the module.
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "on-click": "foot -a float_nmtui -o colors.alpha=0.0 -e env NEWT_COLORS='root=,;window=,;shadow=,;border=,;title=,;' nmtui",
+    "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
+    "tooltip-format-ethernet": "{ifname} ",
+    "tooltip-format-disconnected": "Disconnected",
+    "max-length": 50
+},
+"ext/workspaces": {
+	"format": "{name}"
+}
+}

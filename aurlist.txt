@@ -1,0 +1,12 @@
+auto-cpufreq
+helium-browser-bin
+mangowm-git
+paru-bin-debug
+python-pkg_resources
+scenefx0.4
+sioyek-git
+sioyek-git-debug
+spotify
+wlroots0.19
+yay-bin
+yay-bin-debug
